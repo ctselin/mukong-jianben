@@ -1,18 +1,62 @@
+{% if page.lang == "en" %}
+  {% assign language = "en" %}
+  {% assign home = "/en/" %}
+  {% assign other_journal = "/journal/" %}
+  {% assign other_language = "zh-Hant" %}
+  {% assign switch_label = "中文" %}
+  {% assign nav_label = "Main navigation" %}
+  {% assign services = "Services" %}
+  {% assign about = "About" %}
+  {% assign journal = "Journal" %}
+  {% assign skip = "Skip to main content" %}
+  {% assign top = "Back to top" %}
+{% else %}
+  {% assign language = "zh-Hant" %}
+  {% assign home = "/" %}
+  {% assign other_journal = "/en/journal/" %}
+  {% assign other_language = "en" %}
+  {% assign switch_label = "EN" %}
+  {% assign nav_label = "主要導覽" %}
+  {% assign services = "服務" %}
+  {% assign about = "關於" %}
+  {% assign journal = "誌" %}
+  {% assign skip = "跳至主要內容" %}
+  {% assign top = "回到頁首" %}
+{% endif %}
+{% assign brand = site.title %}
+{% if language == "en" %}{% assign brand = "Mukong Jianben" %}{% endif %}
+{% assign current_journal = home | append: "journal/" %}
+{% assign switch_url = other_journal %}
+{% if page.translation_key %}
+  {% assign versions = site.posts | where: "translation_key", page.translation_key %}
+  {% for version in versions %}
+    {% assign version_lang = version.lang | default: "zh-Hant" %}
+    {% if version_lang == other_language %}
+      {% assign switch_url = version.url %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="{{ language }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }}｜沐空簡奔</title>
+<title>{{ page.title | escape }} | {{ brand | escape }}</title>
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
 </head>
 <body id="top">
-<a class="skip" href="#main">跳至主要內容</a>
+<a class="skip" href="#main">{{ skip }}</a>
 <header><div class="wrap">
-<a class="brand" href="{{ '/' | relative_url }}">沐空簡奔</a>
-<nav aria-label="主要導覽"><a href="{{ '/' | relative_url }}#services">服務</a><a href="{{ '/' | relative_url }}#about">關於</a><a href="{{ '/journal/' | relative_url }}">誌</a></nav>
+<a class="brand" href="{{ home | relative_url }}">{{ brand }}</a>
+<nav aria-label="{{ nav_label }}">
+<a href="{{ home | relative_url }}#services">{{ services }}</a>
+<a href="{{ home | relative_url }}#about">{{ about }}</a>
+<a href="{{ current_journal | relative_url }}">{{ journal }}</a>
+<a class="language" href="{{ switch_url | relative_url }}" lang="{{ other_language }}" hreflang="{{ other_language }}">{{ switch_label }}</a>
+</nav>
 </div></header>
 <main id="main" class="wrap journal">{{ content }}</main>
-<footer class="wrap footer"><span class="brand">沐空簡奔</span><a href="#top">回到頁首</a></footer>
+<footer class="wrap footer"><span class="brand">{{ brand }}</span><a href="#top">{{ top }}</a></footer>
 </body>
 </html>

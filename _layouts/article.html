@@ -2,7 +2,11 @@
 layout: journal
 ---
 <article class="article">
+{% if page.lang == "en" %}
+<a href="{{ '/en/journal/' | relative_url }}">All articles</a>
+{% else %}
 <a href="{{ '/journal/' | relative_url }}">所有文章</a>
+{% endif %}
 <h1>{{ page.title | escape }}</h1>
 <p class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.author %}　{{ page.author | escape }}{% endif %}</p>
 <div class="article-body">{{ content }}</div>

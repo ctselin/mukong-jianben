@@ -1,0 +1,9 @@
+---
+layout: journal
+title: Journal
+lang: en
+---
+<h1>Journal</h1>
+<p class="journal-intro">Notes on landscape, architecture, culture and AI, including the questions we are still thinking through.</p>
+{% assign posts = site.posts | where: "lang", "en" %}
+{% include post-list.html posts=posts empty="Our first English article is in the works." %}
