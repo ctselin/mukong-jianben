@@ -1,0 +1,19 @@
+---
+layout: journal
+title: 誌
+---
+<h1>誌</h1>
+<p class="journal-intro">記下我們對地景、建築、文化與 AI 的觀察，也留個地方給還在想的問題。</p>
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+{% for post in site.posts %}
+<li>
+<h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+<p class="article-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.author %}　{{ post.author | escape }}{% endif %}</p>
+{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="journal-empty">第一篇文章籌備中。</p>
+{% endif %}

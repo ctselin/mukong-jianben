@@ -1,0 +1,13 @@
+title: 沐空簡奔
+lang: zh-Hant
+url: https://ctselin.github.io
+baseurl: /mukong-jianben
+permalink: /journal/:year/:month/:day/:title/
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
