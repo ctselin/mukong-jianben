@@ -48,7 +48,7 @@
 <body id="top">
 <a class="skip" href="#main">{{ skip }}</a>
 <header><div class="wrap">
-<a class="brand" href="{{ home | relative_url }}">{{ brand }}</a>
+<a class="brand brand-logo" href="{{ home | relative_url }}"><span class="logo-frame"><img src="{{ '/jbmnk-logo.png' | relative_url }}" alt="{{ brand | escape }}"></span></a>
 <nav aria-label="{{ nav_label }}">
 <a href="{{ home | relative_url }}#services">{{ services }}</a>
 <a href="{{ home | relative_url }}#about">{{ about }}</a>
