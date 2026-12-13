@@ -146,3 +146,11 @@ body > footer { background: var(--ink); }
   .service { grid-template-columns: 1fr; }
   .hero figure { aspect-ratio: 1.2; }
 }
+
+.contact-form { display: grid; gap: .45rem; margin-top: 1.2rem; max-width: 37rem; }
+.contact-form label { font-weight: 650; }
+.contact-form input, .contact-form textarea { width: 100%; margin-bottom: .35rem; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 0; background: white; color: var(--ink); font: inherit; }
+.contact-form textarea { resize: vertical; }
+.contact-form button { justify-self: start; padding: .65rem 1.15rem; border: 1px solid var(--ink); background: var(--gold); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.contact-form button:hover { background: var(--ink); color: var(--paper); }
+#contact-form-notice { margin-block: .2rem; color: var(--muted); font-size: .9rem; }

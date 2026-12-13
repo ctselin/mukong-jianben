@@ -1,0 +1,58 @@
+---
+lang: zh-Hant
+homepage: true
+seo_title: "沐空簡奔｜跨領域策略與設計顧問"
+description: "沐空簡奔提供建築設計、景觀設計、文化設計與科技導入顧問服務。"
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include site-metadata.html %}
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至主要內容</a>
+<header><div class="wrap">
+<a class="brand brand-logo" href="#top"><span class="logo-frame"><img src="../jbmnk-mark.png" alt="沐空簡奔"></span></a>
+<nav aria-label="主要導覽"><a href="#services">服務</a><a href="#about">關於</a><a href="#team">團隊</a><a href="#contact">聯繫我們</a>{% if page.lang == 'en' %}
+  {% assign nav_posts = site.posts | where: 'lang', 'en' %}
+{% else %}
+  {% assign nav_posts = site.posts | where_exp: 'post', "post.lang != 'en'" %}
+{% endif %}
+{% if nav_posts.size >= 2 %}<a href="journal/">網誌</a>{% endif %}<a class="language" href="../" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro wrap"><h1 id="title">沐空簡奔</h1><p><strong>跨領域策略與設計顧問</strong><br>我們協助業主與團隊釐清需求、制定策略，並將方案落實到專案與日常工作。</p></div>
+<figure><img src="../courtyard.jpg" alt="清水混凝土建築與庭院相接，樹木與草地沿著建築展開" fetchpriority="high"><figcaption>建築與地景概念示意</figcaption></figure>
+</section>
+<section id="services" class="section services wrap" aria-labelledby="service-title">
+<h2 id="service-title">我們做什麼</h2>
+<div class="service-grid"><article class="service"><h3>建築設計顧問</h3><p>從基地條件與使用需求出發，協助業主釐清空間規劃方向、比較設計方案，並銜接後續設計工作。</p></article>
+<article class="service"><h3>景觀設計顧問</h3><p>評估場地、動線與使用方式，協助團隊制定開放空間、植栽與場地規劃策略。</p></article>
+<article class="service"><h3>文化設計顧問</h3><p>梳理地方歷史、文化脈絡與參與者的觀點，協助團隊規劃策展、空間敘事或公共溝通。</p></article>
+<article class="service"><h3>科技導入顧問</h3><p>盤點工作流程與實際需求，協助評估工具、規劃試行與培訓，讓新工具融入團隊的日常工作。</p></article></div>
+</section>
+<section id="about" class="section about wrap" aria-labelledby="about-title">
+<h2 id="about-title">關於沐空簡奔</h2>
+<p>我們把建築、景觀、文化與科技放在同一張桌上。從前期規劃到執行，我們協助團隊理解場域、比較取捨，並為不同專業建立共同的工作方向。</p>
+</section>
+<div class="team-band">
+<section id="team" class="section about wrap" aria-labelledby="team-title">
+<h2 id="team-title">團隊介紹</h2>
+<div class="about-copy"><p>團隊的專案經驗橫跨美國西部從沙漠到極地的場域，以及台灣的海島環境。我們曾參與涉及不同族群與文化背景的專案，包括原住民族社區的專案。這些經驗讓我們在規劃前期就把氣候、地方文化與使用需求納入決策。</p><p>我們也具備 AI、BIM、VR、CNC 數位製造及機器人技術的應用經驗，並依專案需求評估工具，協助團隊將合適的技術帶入設計、協作與製造流程。</p></div>
+</section>
+</div>
+<section id="contact" class="section about wrap" aria-labelledby="contact-title">
+<h2 id="contact-title">聯繫我們</h2>
+<div class="about-copy">
+<p>有合作構想或想討論的專案？歡迎來信介紹你們的需求、目前階段與預計時程。</p>
+{% include contact-form.html %}
+</div>
+</section>
+</main>
+<footer><div class="wrap footer"><span class="brand">沐空簡奔</span><a href="#top">回到頁首</a></div></footer>
+</body>
+</html>

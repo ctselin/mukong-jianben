@@ -30,8 +30,8 @@
 <meta property="og:image:alt" content="{% if seo_language == 'en' %}Architectural concept image{% else %}建築與地景概念示意{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 {% if page.homepage %}
-<link rel="alternate" hreflang="zh-Hant" href="{{ '/' | absolute_url }}">
-<link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+<link rel="alternate" hreflang="zh-Hant" href="{{ '/zh/' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,8 +41,7 @@
   "alternateName": {% if seo_language == 'en' %}{{ site.title | jsonify }}{% else %}"JBMNK Design"{% endif %},
   "url": {{ '/' | absolute_url | jsonify }},
   "logo": {{ '/jbmnk-mark.png' | absolute_url | jsonify }},
-  "description": {{ seo_description | jsonify }},
-  "email": "clin@jbmnkdesign.com"
+  "description": {{ seo_description | jsonify }}{% unless site.contact_form_endpoint and site.contact_form_endpoint != empty %}, "email": "clin@jbmnkdesign.com"{% endunless %}
 }
 </script>
 {% endif %}

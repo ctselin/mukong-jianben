@@ -1,0 +1,32 @@
+{% assign endpoint = site.contact_form_endpoint %}
+{% if endpoint and endpoint != empty %}
+  {% if page.lang == 'en' %}
+    {% assign name_label = "Name" %}
+    {% assign email_label = "Reply email" %}
+    {% assign message_label = "Project or message" %}
+    {% assign submit_label = "Send message" %}
+    {% assign notice = "Formspree processes this form so we can respond to your inquiry." %}
+  {% else %}
+    {% assign name_label = "姓名" %}
+    {% assign email_label = "回覆信箱" %}
+    {% assign message_label = "專案需求或留言" %}
+    {% assign submit_label = "送出訊息" %}
+    {% assign notice = "表單由 Formspree 處理，我們會依你留下的資訊回覆。" %}
+  {% endif %}
+  <form class="contact-form" action="{{ endpoint | escape }}" method="post" aria-describedby="contact-form-notice">
+    <label for="contact-name">{{ name_label }}</label>
+    <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
+    <label for="contact-email">{{ email_label }}</label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="contact-message">{{ message_label }}</label>
+    <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+    <div hidden>
+      <label for="contact-gotcha">Leave this field empty</label>
+      <input id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+    </div>
+    <p id="contact-form-notice">{{ notice }}</p>
+    <button type="submit">{{ submit_label }}</button>
+  </form>
+{% else %}
+  <p><a href="mailto:clin@jbmnkdesign.com">clin@jbmnkdesign.com</a></p>
+{% endif %}

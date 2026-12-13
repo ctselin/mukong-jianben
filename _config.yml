@@ -1,5 +1,5 @@
 title: 沐空簡奔
-lang: zh-Hant
+lang: en
 url: https://jbmnkdesign.com
 baseurl: ""
 permalink: /journal/:year/:month/:day/:title/
@@ -11,3 +11,4 @@ defaults:
       type: posts
     values:
       layout: article
+      lang: zh-Hant

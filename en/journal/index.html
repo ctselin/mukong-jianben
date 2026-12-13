@@ -1,9 +1,13 @@
 ---
-layout: journal
-title: Journal
-lang: en
+layout: null
 ---
-<h1>Journal</h1>
-<p class="journal-intro">Notes on landscape, architecture, culture and technology, including the questions we are still thinking through.</p>
-{% assign posts = site.posts | where: "lang", "en" %}
-{% include post-list.html posts=posts empty="Our first English article is in the works." %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Go to the English journal | JBMNK Design</title>
+<link rel="canonical" href="{{ '/journal/' | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/journal/' | relative_url }}">
+</head>
+<body><p><a href="{{ '/journal/' | relative_url }}">Go to the English journal</a></p></body>
+</html>

@@ -1,6 +1,6 @@
 # 沐空簡奔
 
-[公司網站](https://jbmnkdesign.com/) · [誌](https://jbmnkdesign.com/journal/)
+[English](https://jbmnkdesign.com/) · [中文](https://jbmnkdesign.com/zh/) · [中文網誌](https://jbmnkdesign.com/zh/journal/)
 
 ## 寫文章
 
