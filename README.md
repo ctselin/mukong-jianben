@@ -1,6 +1,6 @@
 # 沐空簡奔
 
-[公司網站](https://ctselin.github.io/mukong-jianben/) · [誌](https://ctselin.github.io/mukong-jianben/journal/)
+[公司網站](https://jbmnkdesign.com/) · [誌](https://jbmnkdesign.com/journal/)
 
 ## 寫文章
 
