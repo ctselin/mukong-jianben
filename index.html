@@ -1,22 +1,32 @@
+---
+lang: zh-Hant
+homepage: true
+seo_title: "沐空簡奔｜跨領域策略與設計顧問"
+description: "沐空簡奔提供建築設計、景觀設計、文化設計與科技導入顧問服務。"
+---
 <!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="沐空簡奔提供建築設計、景觀設計、文化設計與科技導入顧問服務。">
-<title>沐空簡奔｜跨領域策略與設計顧問</title>
-<link rel="stylesheet" href="style.css?v=3">
+{% include site-metadata.html %}
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至主要內容</a>
 <header><div class="wrap">
-<a class="brand brand-logo" href="#top"><span class="logo-frame"><img src="jbmnk-logo.png" alt="沐空簡奔"></span></a>
-<nav aria-label="主要導覽"><a href="#services">服務</a><a href="#about">關於</a><a href="#team">團隊</a><a href="#contact">聯繫我們</a><a href="journal/">網誌</a><a class="language" href="en/" lang="en" hreflang="en">English</a></nav>
+<a class="brand brand-logo" href="#top"><span class="logo-frame"><img src="jbmnk-mark.png" alt="沐空簡奔"></span></a>
+<nav aria-label="主要導覽"><a href="#services">服務</a><a href="#about">關於</a><a href="#team">團隊</a><a href="#contact">聯繫我們</a>{% if page.lang == 'en' %}
+  {% assign nav_posts = site.posts | where: 'lang', 'en' %}
+{% else %}
+  {% assign nav_posts = site.posts | where_exp: 'post', "post.lang != 'en'" %}
+{% endif %}
+{% if nav_posts.size >= 2 %}<a href="journal/">網誌</a>{% endif %}<a class="language" href="en/" lang="en" hreflang="en">English</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="title">
 <div class="intro wrap"><h1 id="title">沐空簡奔</h1><p><strong>跨領域策略與設計顧問</strong><br>我們協助業主與團隊釐清需求、制定策略，並將方案落實到專案與日常工作。</p></div>
-<figure><img src="courtyard.png" alt="清水混凝土建築與庭院相接，樹木與草地沿著建築展開" fetchpriority="high"><figcaption>建築與地景概念示意</figcaption></figure>
+<figure><img src="courtyard.jpg" alt="清水混凝土建築與庭院相接，樹木與草地沿著建築展開" fetchpriority="high"><figcaption>建築與地景概念示意</figcaption></figure>
 </section>
 <section id="services" class="section services wrap" aria-labelledby="service-title">
 <h2 id="service-title">我們做什麼</h2>
@@ -27,7 +37,7 @@
 </section>
 <section id="about" class="section about wrap" aria-labelledby="about-title">
 <h2 id="about-title">關於沐空簡奔</h2>
-<p>我們是跨領域策略與設計顧問，協助業主與團隊釐清需求、比較方案，並從前期規劃推進到執行。</p>
+<p>我們把建築、景觀、文化與科技放在同一張桌上。從前期規劃到執行，我們協助團隊理解場域、比較取捨，並為不同專業建立共同的工作方向。</p>
 </section>
 <div class="team-band">
 <section id="team" class="section about wrap" aria-labelledby="team-title">
