@@ -7,6 +7,8 @@
   {% assign nav_label = "Main navigation" %}
   {% assign services = "Services" %}
   {% assign about = "About" %}
+  {% assign team = "Team" %}
+  {% assign contact = "Contact" %}
   {% assign journal = "Journal" %}
   {% assign skip = "Skip to main content" %}
   {% assign top = "Back to top" %}
@@ -19,6 +21,8 @@
   {% assign nav_label = "主要導覽" %}
   {% assign services = "服務" %}
   {% assign about = "關於" %}
+  {% assign team = "團隊" %}
+  {% assign contact = "聯繫我們" %}
   {% assign journal = "網誌" %}
   {% assign skip = "跳至主要內容" %}
   {% assign top = "回到頁首" %}
@@ -52,6 +56,8 @@
 <nav aria-label="{{ nav_label }}">
 <a href="{{ home | relative_url }}#services">{{ services }}</a>
 <a href="{{ home | relative_url }}#about">{{ about }}</a>
+<a href="{{ home | relative_url }}#team">{{ team }}</a>
+<a href="{{ home | relative_url }}#contact">{{ contact }}</a>
 <a href="{{ current_journal | relative_url }}">{{ journal }}</a>
 <a class="language" href="{{ switch_url | relative_url }}" lang="{{ other_language }}" hreflang="{{ other_language }}">{{ switch_label }}</a>
 </nav>
